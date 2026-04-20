@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Енергія Кундаліні — Перевір, чи активна вона у тебе</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #faf8f5;
+            color: #3d3a35;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== ФОНОВІ ЕФЕКТИ ===== */
+        .bg-glow {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(230, 200, 140, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow-bottom {
+            position: fixed;
+            bottom: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200, 180, 230, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container-narrow {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 24px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content {
+            opacity: 0;
+            animation: fadeUp 1s ease 0.3s forwards;
+        }
+
+        .hero-subtitle-top {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #c09d5c;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(24px, 4vw, 38px);
+            font-weight: 600;
+            line-height: 1.35;
+            color: #2c2924;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #b8860b;
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #b8860b, #d4a437, transparent);
+            opacity: 0.4;
+        }
+
+        .hero-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: #7a756c;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero-image {
+            opacity: 0;
+            animation: fadeUp 1s ease 0.6s forwards;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ===== CTA КНОПКА ===== */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #b8860b, #d4a437);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(184, 134, 11, 0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(184, 134, 11, 0.3);
+        }
+
+        .cta-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #ffffff;
+        }
+
+        .hero-content .cta-btn {
+            opacity: 0;
+            animation: fadeUp 1s ease 0.9s forwards;
+        }
+
+        /* ===== РОЗДІЛЮВАЧ ===== */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+            margin: 0 auto;
+        }
+
+        /* ===== СЕКЦІЇ ===== */
+        .section {
+            padding: 80px 24px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c09d5c;
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: clamp(22px, 4.5vw, 34px);
+            font-weight: 600;
+            color: #2c2924;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .section p {
+            font-size: 16px;
+            font-weight: 300;
+            color: #7a756c;
+            margin-bottom: 16px;
+        }
+
+        /* ===== ЩО ЦЕ ===== */
+        .what-section {
+            text-align: center;
+        }
+
+        .what-section p {
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 16px;
+        }
+
+        /* ===== ЩО ВІДЧУТИ ===== */
+        .feel-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feel-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 24px;
+            margin-bottom: 10px;
+            background: #ffffff;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 400;
+            color: #4a453d;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .feel-list li:hover {
+            box-shadow: 0 4px 20px rgba(184, 134, 11, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .feel-icon {
+            flex-shrink: 0;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #b8860b, #d4a437);
+            border-radius: 50%;
+            margin-top: 7px;
+        }
+
+        .feel-note {
+            text-align: center;
+            font-size: 15px;
+            font-style: italic;
+            color: #a09a90;
+            margin-top: 24px;
+        }
+
+        /* ===== ЯК ПЕРЕВІРИТИ ===== */
+        .check-section {
+            text-align: center;
+            background: linear-gradient(180deg, #f3efe8 0%, #faf8f5 100%);
+            border: 1px solid rgba(184, 134, 11, 0.1);
+            border-radius: 24px;
+            padding: 60px 24px;
+            margin: 0 -24px;
+        }
+
+        .check-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 400px;
+            margin: 30px auto;
+            text-align: left;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 15px;
+            font-weight: 400;
+            color: #4a453d;
+        }
+
+        .check-icon {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(184, 134, 11, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #b8860b;
+        }
+
+        /* ===== ПРО МЕНЕ ===== */
+        .about-section {
+            text-align: center;
+        }
+
+        .about-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 3px solid rgba(184, 134, 11, 0.2);
+            margin-bottom: 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c2924;
+            margin-bottom: 6px;
+        }
+
+        .about-role {
+            font-size: 14px;
+            font-weight: 400;
+            color: #c09d5c;
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            font-size: 16px;
+            font-weight: 300;
+            color: #7a756c;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            font-size: 13px;
+            color: #c0bbb2;
+            border-top: 1px solid #eee9e0;
+        }
+
+        /* ===== АНІМАЦІЇ ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                max-width: 90%;
+                margin: 0 auto;
+                display: block;
+                border-radius: 16px;
+            }
+
+            .hero {
+                padding: 80px 20px 40px;
+                min-height: auto;
+            }
+
+            .hero-content .cta-btn {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 60px 20px;
+            }
+
+            .cta-btn {
+                padding: 16px 32px;
+                font-size: 15px;
+            }
+
+            .check-section {
+                padding: 40px 20px;
+                margin: 0 -20px;
+            }
+
+            .feel-list li {
+                padding: 16px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <div class="bg-glow-bottom"></div>
+
+    <!-- ===== БЛОК 1 — HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <p class="hero-subtitle-top">Енергія Кундаліні</p>
+                    <h1>В твоєму тілі є <span>спляча енергія</span>. Можливо, вона вже активна</h1>
+                    <p class="hero-text">Прослухай тестову аудіо доріжку і дізнайся, чи реагує твоє тіло на певні звукові частоти</p>
+                    <a href="https://t.me/+fc3e0d429lJhZDFi" class="cta-btn" target="_blank">
+                        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        Отримати аудіо в Telegram
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <!-- Замініть meditation.jpg на шлях до вашого фото -->
+                    <img src="meditation.jpg" alt="Медитація та енергія Кундаліні">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 2 — ЩО ЦЕ ===== -->
+    <section class="section what-section">
+        <div class="container-narrow">
+            <div class="divider"></div>
+            <div class="fade-in" style="margin-top: 40px;">
+                <p class="section-label">Що це за енергія?</p>
+                <h2>Одна енергія — різні назви</h2>
+                <p>Ця енергія описана в різних культурах світу — індійській, китайській, єгипетській. Назви різні, але суть одна: в тілі кожної людини є сила, яка може бути пробуджена.</p>
+                <p>Сьогодні існує сучасний метод, який дозволяє відчути її вже з першої взаємодії. Вона реагує на певні звукові частоти — і це можна перевірити.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 3 — ЩО ВІДЧУТИ ===== -->
+    <section class="section">
+        <div class="container-narrow">
+            <div class="fade-in">
+                <p class="section-label">Як вона проявляється</p>
+                <h2>Що можна відчути?</h2>
+                <ul class="feel-list">
+                    <li>
+                        <div class="feel-icon"></div>
+                        <span>Мимовільні рухи тіла — руки, голова, корпус починають рухатись самі</span>
+                    </li>
+                    <li>
+                        <div class="feel-icon"></div>
+                        <span>Тепло або вібрації в певних ділянках тіла</span>
+                    </li>
+                    <li>
+                        <div class="feel-icon"></div>
+                        <span>Поколювання в долонях, стопах, вздовж хребта</span>
+                    </li>
+                    <li>
+                        <div class="feel-icon"></div>
+                        <span>Емоційний вихід — сльози або сміх без причини</span>
+                    </li>
+                    <li>
+                        <div class="feel-icon"></div>
+                        <span>Стан глибокого спокою після прослуховування</span>
+                    </li>
+                </ul>
+                <p class="feel-note">У кожного проявляється по-своєму. І це нормально.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 4 — ЯК ПЕРЕВІРИТИ ===== -->
+    <section class="section">
+        <div class="container-narrow">
+            <div class="check-section fade-in">
+                <p class="section-label">Безкоштовно</p>
+                <h2>Дізнайся, чи активна вона у тебе</h2>
+                <p style="color: #7a756c; font-weight: 300;">Переходь у Telegram-канал і отримай:</p>
+
+                <div class="check-items">
+                    <div class="check-item">
+                        <div class="check-icon">✦</div>
+                        <span>Тестову аудіо доріжку з певними звуковими частотами</span>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-icon">✦</div>
+                        <span>Інструкцію — як і в яких умовах слухати</span>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-icon">✦</div>
+                        <span>Відео, як енергія проявляється через тіло</span>
+                    </div>
+                </div>
+
+                <a href="https://t.me/+fc3e0d429lJhZDFi" class="cta-btn" target="_blank" style="margin-top: 20px;">
+                    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    Перевірити в Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== БЛОК 5 — ПРО МЕНЕ ===== -->
+    <section class="section about-section">
+        <div class="container-narrow">
+            <div class="divider"></div>
+            <div class="fade-in" style="margin-top: 40px;">
+                <!-- Замініть photo.jpg на шлях до вашого фото (рука над головою) -->
+                <img src="photo.jpg" alt="Сергій" class="about-photo">
+                <p class="about-name">Сергій</p>
+                <p class="about-role">Практик активації енергії Кундаліні</p>
+                <p class="about-text">Енергія в мене проявлена дуже сильно — тіло рухається, і це видно візуально. Я допомагаю іншим відчути цю енергію. Але я не обіцяю, що у вас буде так само — бо вона у кожного проявляється по-своєму. І саме так має бути.</p>
+                <a href="https://t.me/+fc3e0d429lJhZDFi" class="cta-btn" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    Отримати аудіо в Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <p>© 2026 Сергій — Активація енергії Кундаліні</p>
+    </footer>
+
+    <!-- ===== СКРИПТ АНІМАЦІЇ ===== -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
